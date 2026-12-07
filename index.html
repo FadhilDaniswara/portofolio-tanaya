@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tanaya Fadhil Daniswara - Portofolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Konfigurasi Variabel Tailwind Custom -->
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: { deep: '#0d1b3d', DEFAULT: '#13234f' },
+          panel: '#f4f1ea',
+          ink: '#101322',
+          accent: { amber: '#e8a33d', red: '#e0574a', green: '#4a9d6f' },
+          line: '#101322',
+        },
+        fontFamily: {
+          space: ['"Space Grotesk"', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
+        boxShadow: {
+          solid: '5px 5px 0 rgba(0,0,0,0.3)',
+          window: '8px 8px 0 rgba(0,0,0,0.35)',
+          btn: '3px 3px 0 rgba(0,0,0,0.25)',
+          polaroid: '3px 4px 8px rgba(0,0,0,0.25)',
+          'card-hover': '4px 6px 14px rgba(0,0,0,0.18)',
+        }
+      }
+    }
+  }
+</script>
+
+<!-- CSS Khusus (Animasi & Bentuk Kompleks) -->
+<style type="text/tailwindcss">
+  @layer utilities {
+    .bg-dotted {
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,0.05), transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(255,255,255,0.04), transparent 45%);
+    }
+    .washi-tape {
+      clip-path: polygon(3% 15%, 97% 0%, 100% 85%, 2% 100%);
+      box-shadow: 0 2px 3px rgba(0,0,0,0.15);
+    }
+    .washi-tape-left {
+      background: repeating-linear-gradient(100deg, #f6c945cc, #f6c945cc 6px, #f0be4acc 6px, #f0be4acc 12px);
+    }
+    .washi-tape-right {
+      background: repeating-linear-gradient(100deg, #8fcaa8cc, #8fcaa8cc 6px, #79bb95cc 6px, #79bb95cc 12px);
+    }
+  }
+
+  /* Stagger Animations */
+  .window { opacity: 0; transform: scale(.9); transition: opacity .5s cubic-bezier(.2,.8,.3,1), transform .5s cubic-bezier(.2,.8,.3,1); }
+  .window.is-visible { opacity: 1; transform: scale(1); }
+  .skill-chip, .proj-card { opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .45s ease; }
+  .window.is-visible .skill-chip, .window.is-visible .proj-card { opacity: 1; transform: none; }
+  .skill-grid .skill-chip:nth-child(1), .proj-card:nth-child(1) { transition-delay: .05s; }
+  .skill-grid .skill-chip:nth-child(2), .proj-card:nth-child(2) { transition-delay: .12s; }
+  .skill-grid .skill-chip:nth-child(3) { transition-delay: .19s; }
+  .skill-grid .skill-chip:nth-child(4) { transition-delay: .26s; }
+  .skill-grid .skill-chip:nth-child(5) { transition-delay: .33s; }
+  .skill-grid .skill-chip:nth-child(6) { transition-delay: .40s; }
+  .skill-grid .skill-chip:nth-child(7) { transition-delay: .47s; }
+
+  /* JS Toggles & Keyframes Khusus */
+  .content { transition: max-height .4s ease, opacity .3s ease, padding .4s ease; max-height: 2000px; }
+  .window.minimized .content { max-height: 0; opacity: 0; padding-top: 0; padding-bottom: 0; }
+  .type-cursor { display: inline-block; width: 2px; background: #101322; animation: blink 1s step-end infinite; margin-left: 1px; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes floaty { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(-3deg) translateY(-5px); } }
+  .animate-floaty { animation: floaty 4s ease-in-out infinite; }
+
+  @media (prefers-reduced-motion: reduce){
+    .skill-chip, .proj-card, .window { opacity: 1; transform: none; transition: none; }
+    .type-cursor, .animate-floaty { animation: none; }
+  }
+</style>
+</head>
+
+<body class="bg-navy-deep bg-dotted font-mono text-ink p-[max(28px,env(safe-area-inset-top))_20px_60px] min-h-screen scroll-smooth">
+
+  <!-- NAVBAR -->
+  <nav class="navbar sticky top-[env(safe-area-inset-top,0px)] z-20 max-w-[640px] mx-auto mb-8 bg-panel/72 backdrop-blur-md border-[2.5px] border-line rounded-xl shadow-solid flex justify-center gap-1 p-2 flex-wrap">
+    <!-- [&.active] digunakan agar state dari script.js tetap berjalan -->
+    <a href="#about" data-nav="about" class="font-space font-bold text-[11px] tracking-[.02em] text-[#5a5544] px-3 py-[7px] rounded-[7px] border-2 border-transparent transition-colors duration-200 hover:text-ink hover:bg-[#e4dfd2] [&.active]:text-white [&.active]:bg-navy [&.active]:border-line">About</a>
+    <a href="#education" data-nav="education" class="font-space font-bold text-[11px] tracking-[.02em] text-[#5a5544] px-3 py-[7px] rounded-[7px] border-2 border-transparent transition-colors duration-200 hover:text-ink hover:bg-[#e4dfd2] [&.active]:text-white [&.active]:bg-navy [&.active]:border-line">Education</a>
+    <a href="#skills" data-nav="skills" class="font-space font-bold text-[11px] tracking-[.02em] text-[#5a5544] px-3 py-[7px] rounded-[7px] border-2 border-transparent transition-colors duration-200 hover:text-ink hover:bg-[#e4dfd2] [&.active]:text-white [&.active]:bg-navy [&.active]:border-line">Skills</a>
+    <a href="#experience" data-nav="experience" class="font-space font-bold text-[11px] tracking-[.02em] text-[#5a5544] px-3 py-[7px] rounded-[7px] border-2 border-transparent transition-colors duration-200 hover:text-ink hover:bg-[#e4dfd2] [&.active]:text-white [&.active]:bg-navy [&.active]:border-line">Experience</a>
+    <a href="#contact" data-nav="contact" class="font-space font-bold text-[11px] tracking-[.02em] text-[#5a5544] px-3 py-[7px] rounded-[7px] border-2 border-transparent transition-colors duration-200 hover:text-ink hover:bg-[#e4dfd2] [&.active]:text-white [&.active]:bg-navy [&.active]:border-line">Contact</a>
+  </nav>
+
+  <div class="stack flex flex-col items-center gap-14 max-w-[640px] mx-auto relative">
+
+    <!-- DEKORASI -->
+    <div class="deco absolute opacity-50 pointer-events-none -top-[30px] -left-[38px] w-[30px] h-[30px] -rotate-[12deg]">
+      <svg viewBox="0 0 24 24" fill="#f6c945" stroke="#101322" stroke-width="1"><path d="M12 2 L14.5 9 L22 9 L16 13.5 L18 21 L12 16.5 L6 21 L8 13.5 L2 9 L9.5 9 Z"/></svg>
+    </div>
+    <div class="deco absolute opacity-50 pointer-events-none top-[220px] -right-[34px] w-[26px] h-[26px] rotate-[15deg]">
+      <svg viewBox="0 0 24 24" fill="#7fc4a0" stroke="#101322" stroke-width="1"><path d="M12 3c-1.8 0-3 1.4-3 3 0 1 .4 1.8 1 2.4-.6-.2-1.3-.3-2-.1-1.7.4-2.7 2.1-2.3 3.8.4 1.7 2.1 2.7 3.8 2.3.7-.2 1.3-.6 1.7-1.1-.1.6-.1 1.3.1 2 .4 1.7 2.1 2.7 3.8 2.3.2 0 .3-.1.5-.1l-.2 3.5h2l-.2-3.5c.2 0 .3.1.5.1 1.7.4 3.4-.6 3.8-2.3.2-.7.2-1.4.1-2 .4.5 1 .9 1.7 1.1 1.7.4 3.4-.6 3.8-2.3.4-1.7-.6-3.4-2.3-3.8-.7-.2-1.4-.1-2 .1.6-.6 1-1.4 1-2.4 0-1.6-1.2-3-3-3-1 0-1.8.4-2.4 1C13.8 3.4 13 3 12 3z" transform="scale(0.55) translate(9,9)"/></svg>
+    </div>
+    <div class="deco absolute opacity-50 pointer-events-none top-[520px] -left-[32px] w-[22px] h-[22px] rotate-[8deg]">
+      <svg viewBox="0 0 24 24" fill="#f6c945" stroke="#101322" stroke-width="1"><path d="M12 2 L14.5 9 L22 9 L16 13.5 L18 21 L12 16.5 L6 21 L8 13.5 L2 9 L9.5 9 Z"/></svg>
+    </div>
+    <div class="deco absolute opacity-50 pointer-events-none bottom-[60px] -right-[30px] w-[24px] h-[24px] -rotate-[10deg]">
+      <svg viewBox="0 0 24 24" fill="#f6c945" stroke="#101322" stroke-width="1"><path d="M12 2 L14.5 9 L22 9 L16 13.5 L18 21 L12 16.5 L6 21 L8 13.5 L2 9 L9.5 9 Z"/></svg>
+    </div>
+
+    <!-- WINDOW: ABOUT -->
+    <div class="window w-full bg-panel border-[2.5px] border-line rounded-[14px] shadow-window overflow-hidden relative scroll-mt-[88px] group" id="about">
+      <div class="washi-tape washi-tape-left absolute -top-[10px] w-[64px] h-[20px] opacity-80 z-10 left-[26px] -rotate-[4deg]"></div>
+      <div class="titlebar flex items-center px-[14px] py-[10px] bg-[#e4dfd2] border-b-[2.5px] border-line gap-2 cursor-pointer select-none transition-transform duration-200 group-hover:-translate-y-[1px] hover:bg-[#dcd6c5]">
+        <div class="w-[11px] h-[11px] rounded-full border-[1.5px] border-line bg-accent-red"></div>
+        <div class="w-[11px] h-[11px] rounded-full border-[1.5px] border-line bg-accent-amber"></div>
+        <div class="w-[11px] h-[11px] rounded-full border-[1.5px] border-line bg-accent-green"></div>
+        <span class="mx-auto font-space font-bold text-[12.5px] tracking-[.04em] pr-[33px]">ABOUT.ME</span>
+      </div>
+      <div class="content p-[34px_28px_34px] overflow-hidden">
+        <div class="flex flex-col items-center text-center gap-4">
+          <div class="polaroid bg-white p-[6px_6px_16px] border-[1.5px] border-ink/50 shadow-polaroid -rotate-3 flex-none relative animate-floaty">
+            <img class="w-[200px] h-[200px] text-[30px] flex-none rounded-lg bg-[#dcd4bd] border-[2.5px] border-line flex items-center justify-center font-space font-bold object-cover" src="foto-profil.jpg" alt="Foto Tanaya">
+            <div class="absolute -top-[12px] -right-[12px] bg-[#8fca6b] text-white font-space font-bold text-[10px] px-[9px] py-[5px] rounded-[20px] border-[1.5px] border-ink/50 shadow-[2px_2px_0_rgba(0,0,0,0.2)] rotate-[6deg]">2026</div>
+          </div>
+          <div>
+            <h1 class="font-space font-bold text-[30px] m-0 mb-1 leading-[1.15]">Tanaya Fadhil Daniswara</h1>
+            <p class="m-0 mb-2.5 text-[12.5px] text-[#5a5544]">Mahasiswa Program Studi Sarjana Sistem Informasi — Universitas Negeri Semarang</p>
+            <p class="m-0 text-[12px] leading-[1.55] text-[#3a3730]" id="typingTarget" data-full="Mahasiswa Sistem Informasi dengan minat mendalam pada Analisis Data dan pemodelan prediktif. Terbiasa mengolah data kompleks menjadi insight yang bermakna. Di luar ketelitian analitis, saya adalah individu dinamis yang selalu menjaga keseimbangan antara eksplorasi kreatif dan kolaborasi tim yang adaptif di berbagai aktivitas luar layar."></p>
+          </div>
+        </div>
+        <div class="mt-[18px] flex gap-2.5 flex-wrap justify-center">
+          <a class="font-space font-bold text-[12px] px-4 py-[9px] border-2 border-line rounded-lg bg-navy text-white shadow-btn no-underline" href="#experience">Lihat Pengalaman</a>
+          <a class="font-space font-bold text-[12px] px-4 py-[9px] border-2 border-line rounded-lg bg-transparent text-ink no-underline" href="#contact">Hubungi Saya</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- WINDOW: EDUCATION -->
+    <div class="window w-full bg-panel border-[2.5px] border-line rounded-[14px] shadow-window overflow-hidden relative scroll-mt-[88px] group" id="education">
+      <div class="titlebar flex items-center px-[14px] py-[10px] bg-[#e4dfd2] border-b-[2.5px] border-line gap-2 cursor-pointer select-none transition-transform duration-200 group-hover:-translate-y-[1px] hover:bg-[#dcd6c5]">
+        <div class="w-[11px] h-[11px] rounded-full border-[1.5px] border-line bg-accent-red"></div>
+        <div class="w-[11px] h-[11px] rounded-full border-[1.5px] border-line bg-accent-amber"></div>
+        <div class="w-[11px] h-[11px] rounded-full border-[1.5px] border-line bg-accent-green"></div>
+        <span class="mx-auto font-space font-bold text-[12.5px] tracking-[.04em] pr-[33px]">EDUCATION.LOG</span>
+      </div>
+      <div class="content p-[26px_24px_28px] overflow-hidden">
+        <div class="proj-card border-2 border-line rounded-[10px] p-[14px_16px] bg-white mb-[14px] last:mb-0 hover:shadow-card-hover transition-all duration-[450ms] hover:duration-150 transform-style-3d">
+          <h3 class="font-space font-bold m-0 mb-1.5 text-[14.5px]">SMA Negeri 9 Semarang</h3>
+          <p class="m-0 mb-2 text-[11.5px] leading-relaxed text-[#4a4636]">Jurusan MIPA · 2021 — 2024. Menjadi salah satu siswa eligible dan masuk dunia perkuliahan melalui jalur SNBP.</p>
+        </div>
+        <div class="proj-card border-2 border-line rounded-[10px] p-[14px_16px] bg-white mb-[14px] last:mb-0 hover:shadow-card-hover transition-all duration-[450ms] hover:duration-150 transform-style-3d">
+          <h3 class="font-space font-bold m-0 mb-1.5 text-[14.5px]">Universitas Negeri Semarang</h3>
+          <p class="m-0 mb-2 text-[11.5px] leading-relaxed text-[#4a4636]">Program Studi Sarjana Sistem Informasi · 2024 — Sekarang. Sedang menjalani studi dan berencana berfokus di bidang data analyst, namun tetap terbuka mempelajari ilmu baru di bidang lain.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- WINDOW: SKILLS -->
+    <div class="window w-full bg-panel border-[2.5px] border-line rounded-[14px] shadow-window overflow-hidden relative scroll-mt-[88px] group" id="skills">
+      <div class="titlebar flex items-center px-[14px] py-[10px] bg-[#e4dfd2] border-b-[2.5px] border-line gap-2 cursor-pointer select-none transition-transform duration-200 group-hover:-translate-y-[1px] hover:bg-[#dcd6c5]">
+        <div class="w-[11px] h-[11px] rounded-full border-[1.5px] border-line bg-accent-red"></div>
+        <div class="w-[11px] h-[11px] rounded-full border-[1.5px] border-line bg-accent-amber"></div>
+        <div class="w-[11px] h-[11px] rounded-full border-[1.5px] border-line bg-accent-green"></div>
+        <span class="mx-auto font-space font-bold text-[12.5px] tracking-[.04em] pr-[33px]">SKILLS.APP</span>
+      </div>
+      <div class="content p-[26px_24px_28px] overflow-hidden">
+        <div class="skill-grid grid grid-cols-[repeat(auto-fill,minmax(78px,1fr))] gap-3">
+          <div class="skill-chip border-2 border-line rounded-[9px] p-[10px_6px] text-center text-[10.5px] font-medium bg-white">Python<span class="block mt-1.5 text-[9px] text-[#7a7460] tracking-[.03em]">menengah</span></div>
+          <div class="skill-chip border-2 border-line rounded-[9px] p-[10px_6px] text-center text-[10.5px] font-medium bg-white">SPSS<span class="block mt-1.5 text-[9px] text-[#7a7460] tracking-[.03em]">menengah</span></div>
+          <div class="skill-chip border-2 border-line rounded-[9px] p-[10px_6px] text-center text-[10.5px] font-medium bg-white">RStudio<span class="block mt-1.5 text-[9px] text-[#7a7460] tracking-[.03em]">menengah</span></div>
+          <div class="skill-chip border-2 border-line rounded-[9px] p-[10px_6px] text-center text-[10.5px] font-medium bg-white">SmartPLS<span class="block mt-1.5 text-[9px] text-[#7a7460] tracking-[.03em]">menengah</span></div>
+          <div class="skill-chip border-2 border-line rounded-[9px] p-[10px_6px] text-center text-[10.5px] font-medium bg-white">HTML<span class="block mt-1.5 text-[9px] text-[#7a7460] tracking-[.03em]">pemula</span></div>
+          <div class="skill-chip border-2 border-line rounded-[9px] p-[10px_6px] text-center text-[10.5px] font-medium bg-white">CSS<span class="block mt-1.5 text-[9px] text-[#7a7460] tracking-[.03em]">pemula</span></div>
+          <div class="skill-chip border-2 border-line rounded-[9px] p-[10px_6px] text-center text-[10.5px] font-medium bg-white">JavaScript<span class="block mt-1.5 text-[9px] text-[#7a7460] tracking-[.03em]">pemula</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WINDOW: EXPERIENCE -->
+    <div class="window w-full bg-panel border-[2.5px] border-line rounded-[14px] shadow-window overflow-hidden relative scroll-mt-[88px] group" id="experience">
+      <div class="washi-tape washi-tape-right absolute -top-[10px] w-[64px] h-[20px] opacity-80 z-10 right-[30px] rotate-[3deg]"></div>
+      <div class="titlebar flex items-center px-[14px] py-[10px] bg-[#e4dfd2] border-b-[2.5px] border-line gap-2 cursor-pointer select-none transition-transform duration-200 group-hover:-translate-y-[1px] hover:bg-[#dcd6c5]">
+        <div class="w-[11px] h-[11px] rounded-full border-[1.5px] border-line bg-accent-red"></div>
+        <div class="w-[11px] h-[11px] rounded-full border-[1.5px] border-line bg-accent-amber"></div>
+        <div class="w-[11px] h-[11px] rounded-full border-[1.5px] border-line bg-accent-green"></div>
+        <span class="mx-auto font-space font-bold text-[12.5px] tracking-[.04em] pr-[33px]">EXPERIENCE.SYS</span>
+      </div>
+      <div class="content p-[26px_24px_28px] overflow-hidden">
+        <div class="proj-card border-2 border-line rounded-[10px] p-[14px_16px] bg-white mb-[14px] last:mb-0 hover:shadow-card-hover transition-all duration-[450ms] hover:duration-150 transform-style-3d">
+          <h3 class="font-space font-bold m-0 mb-1.5 text-[14.5px]">Wakil Ketua Pengurus Ekstrakurikuler Basket — SMAN 9 Semarang</h3>
+          <p class="m-0 mb-2 text-[11.5px] leading-relaxed text-[#4a4636]">2022 — 2024. Mengurus administrasi tim basket serta menjadi penghubung antara tim basket dengan pihak internal maupun eksternal SMAN 9 Semarang.</p>
+          <div class="flex gap-1.5 flex-wrap"><span class="text-[9.5px] px-2 py-[3px] border-[1.5px] border-[#6bb890] rounded-full bg-[#dcefce]">Organisasi</span></div>
+        </div>
+        <div class="proj-card border-2 border-line rounded-[10px] p-[14px_16px] bg-white mb-[14px] last:mb-0 hover:shadow-card-hover transition-all duration-[450ms] hover:duration-150 transform-style-3d">
+          <h3 class="font-space font-bold m-0 mb-1.5 text-[14.5px]">Staff Ahli Divisi Sosmas — HIMA Ilmu Komputer UNNES</h3>
+          <p class="m-0 mb-2 text-[11.5px] leading-relaxed text-[#4a4636]">2024 — 2025. Mengelola agenda "Ilkom Jumat Bahagia" dan "Ilkom Ramadhan Berbagi". Juga berpengalaman sebagai koordinator sie Humas, dll.</p>
+          <div class="flex gap-1.5 flex-wrap"><span class="text-[9.5px] px-2 py-[3px] border-[1.5px] border-[#6bb890] rounded-full bg-[#dcefce]">Organisasi</span></div>
+        </div>
+        <div class="proj-card border-2 border-line rounded-[10px] p-[14px_16px] bg-white mb-[14px] last:mb-0 hover:shadow-card-hover transition-all duration-[450ms] hover:duration-150 transform-style-3d">
+          <h3 class="font-space font-bold m-0 mb-1.5 text-[14.5px]">Master of Ceremony</h3>
+          <p class="m-0 mb-2 text-[11.5px] leading-relaxed text-[#4a4636]">2024 — 2025. Menjadi MC pada Technofest 2024, Workshop Digital Business 2025, serta Studi Banding HIMA ILKOM UNNES x HIMAKOM UGM 2025.</p>
+          <div class="flex gap-1.5 flex-wrap"><span class="text-[9.5px] px-2 py-[3px] border-[1.5px] border-[#e8b93e] rounded-full bg-[#fdf1cf]">Volunteer</span></div>
+        </div>
+        <div class="proj-card border-2 border-line rounded-[10px] p-[14px_16px] bg-white mb-[14px] last:mb-0 hover:shadow-card-hover transition-all duration-[450ms] hover:duration-150 transform-style-3d">
+          <h3 class="font-space font-bold m-0 mb-1.5 text-[14.5px]">Talent — FMIPA Universitas Negeri Semarang</h3>
+          <p class="m-0 mb-2 text-[11.5px] leading-relaxed text-[#4a4636]">2025 — Sekarang. Menjadi talent konten di platform sosial media resmi Fakultas Matematika dan Ilmu Pengetahuan Alam UNNES.</p>
+          <div class="flex gap-1.5 flex-wrap"><span class="text-[9.5px] px-2 py-[3px] border-[1.5px] border-[#e8b93e] rounded-full bg-[#fdf1cf]">Volunteer</span></div>
+        </div>
+        <div class="proj-card border-2 border-line rounded-[10px] p-[14px_16px] bg-white mb-[14px] last:mb-0 hover:shadow-card-hover transition-all duration-[450ms] hover:duration-150 transform-style-3d">
+          <h3 class="font-space font-bold m-0 mb-1.5 text-[14.5px]">Content Creator</h3>
+          <p class="m-0 mb-2 text-[11.5px] leading-relaxed text-[#4a4636]">2026 — Sekarang. Mengelola kanal konten monologue storytelling secara mandiri, mencakup penyusunan naskah, arahan visual, dan penyuntingan video.</p>
+          <div class="flex gap-1.5 flex-wrap"><span class="text-[9.5px] px-2 py-[3px] border-[1.5px] border-[#5f8fce] rounded-full bg-[#dbe6f7]">Creative</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WINDOW: CONTACT -->
+    <div class="window w-full bg-panel border-[2.5px] border-line rounded-[14px] shadow-window overflow-hidden relative scroll-mt-[88px] group" id="contact">
+      <div class="titlebar flex items-center px-[14px] py-[10px] bg-[#e4dfd2] border-b-[2.5px] border-line gap-2 cursor-pointer select-none transition-transform duration-200 group-hover:-translate-y-[1px] hover:bg-[#dcd6c5]">
+        <div class="w-[11px] h-[11px] rounded-full border-[1.5px] border-line bg-accent-red"></div>
+        <div class="w-[11px] h-[11px] rounded-full border-[1.5px] border-line bg-accent-amber"></div>
+        <div class="w-[11px] h-[11px] rounded-full border-[1.5px] border-line bg-accent-green"></div>
+        <span class="mx-auto font-space font-bold text-[12.5px] tracking-[.04em] pr-[33px]">CONTACT.SH</span>
+      </div>
+      <div class="content p-[26px_24px_28px] overflow-hidden">
+        <p class="m-0 mb-3.5 text-[12px] leading-relaxed text-[#3a3730]">
+          Mau kolaborasi atau sekadar ngobrol? Kontak aku lewat salah satu ini.
+        </p>
+        <div class="flex gap-2.5 flex-wrap">
+          <a class="font-space font-bold text-[12px] px-4 py-[9px] border-2 border-line rounded-lg bg-navy text-white shadow-btn no-underline" href="mailto:nayafd21@gmail.com">Email</a>
+          <a class="font-space font-bold text-[12px] px-4 py-[9px] border-2 border-line rounded-lg bg-transparent text-ink no-underline" href="https://instagram.com/fadhildaniswara_" target="_blank" rel="noopener">Instagram</a>
+          <a class="font-space font-bold text-[12px] px-4 py-[9px] border-2 border-line rounded-lg bg-transparent text-ink no-underline" href="https://www.linkedin.com/in/tanaya-fadhil-daniswara-489200322/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <div class="flex gap-2.5 mt-4 flex-wrap">
+          <a class="w-[38px] h-[38px] border-2 border-line rounded-[9px] flex items-center justify-center bg-white shadow-[2px_2px_0_rgba(0,0,0,0.25)] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-panel" href="mailto:nayafd21@gmail.com" aria-label="Email" title="Email">
+            <svg class="w-[17px] h-[17px] stroke-ink" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          </a>
+          <a class="w-[38px] h-[38px] border-2 border-line rounded-[9px] flex items-center justify-center bg-white shadow-[2px_2px_0_rgba(0,0,0,0.25)] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-panel" href="https://instagram.com/fadhildaniswara_" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+            <svg class="w-[17px] h-[17px] stroke-ink" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+          </a>
+          <a class="w-[38px] h-[38px] border-2 border-line rounded-[9px] flex items-center justify-center bg-white shadow-[2px_2px_0_rgba(0,0,0,0.25)] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-panel" href="https://www.linkedin.com/in/tanaya-fadhil-daniswara-489200322/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+            <svg class="w-[17px] h-[17px] stroke-ink" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 8 L8 16 M8 5.2 L8 5.4 M13 16 L13 11.5 Q13 9 16 10.2 L16 16"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
